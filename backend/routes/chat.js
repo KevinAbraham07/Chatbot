@@ -18,7 +18,9 @@ User question: "${message}"
 `;
 
     const result = await model.generateContent(prompt);
-    let geminiReply = result?.response?.text() || "Out of scope";
+    let geminiReply =
+      result?.response?.text() ||
+      "The question you have asked is out of scope.";
 
     const lowerReply = geminiReply.toLowerCase();
     const f1Keywords = [
